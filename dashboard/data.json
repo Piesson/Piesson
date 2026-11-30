@@ -9,8 +9,8 @@
     "weeklyBlog": 1
   },
   "currentWeek": {
-    "startDate": "2026-11-23",
-    "endDate": "2026-11-29",
+    "startDate": "2026-11-30",
+    "endDate": "2026-12-06",
     "metrics": {
       "pullRequests": 0,
       "socialContent": {
@@ -26,12 +26,36 @@
         "claude": 0,
         "codex": 0,
         "total": 0,
-        "updatedAt": "2026-11-30T00:20:09+09:00"
+        "updatedAt": null
       },
-      "commits": 1
+      "commits": 0
     }
   },
   "weeklyHistory": [
+    {
+      "week": "2026-W48",
+      "startDate": "2026-11-23",
+      "endDate": "2026-11-29",
+      "metrics": {
+        "commits": 7,
+        "pullRequests": 6,
+        "socialContent": {
+          "total": 0
+        },
+        "userSessions": 0,
+        "ctoMeetings": 0,
+        "blogPosts": 0,
+        "workouts": {
+          "total": 0
+        },
+        "tokens": {
+          "claude": 0,
+          "codex": 0,
+          "total": 0,
+          "updatedAt": "2026-11-25T16:02:57+09:00"
+        }
+      }
+    },
     {
       "week": "2026-W47",
       "startDate": "2026-11-16",
@@ -303,33 +327,6 @@
           "updatedAt": "2026-09-14T18:38:03+09:00"
         },
         "pullRequests": 16
-      }
-    },
-    {
-      "week": "2026-W36",
-      "startDate": "2026-08-31",
-      "endDate": "2026-09-06",
-      "metrics": {
-        "commits": 115,
-        "socialContent": {
-          "instagram": 0,
-          "tiktok": 10,
-          "hellotalk": 0
-        },
-        "userSessions": 0,
-        "ctoMeetings": 0,
-        "blogPosts": 0,
-        "workouts": {
-          "running": 0,
-          "gym": 0
-        },
-        "tokens": {
-          "claude": 1253769081,
-          "codex": 1588530490,
-          "total": 2842299571,
-          "updatedAt": "2026-09-07T00:05:19+09:00"
-        },
-        "pullRequests": 35
       }
     }
   ]
