@@ -16,6 +16,11 @@
   offset from midnight is intentional: it gives the system scheduler a jitter
   buffer, recomputes retained weeks from 200-Daily review blocks, and keeps the
   token query range aligned with the labeled week in data.json.
+
+  PIESSON_TOKEN_SSH_HOSTS: this job runs on Brother, but the agents run on M5,
+  so get_weekly_tokens.py also reads M5's ccusage totals over SSH ("ssh m5"
+  must work without a password). Remove it if you install this job on M5,
+  or M5's tokens count twice.
 -->
 <plist version="1.0">
 <dict>
@@ -34,6 +39,12 @@
     <integer>0</integer>
     <key>Minute</key>
     <integer>5</integer>
+  </dict>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PIESSON_TOKEN_SSH_HOSTS</key>
+    <string>m5</string>
   </dict>
 
   <key>RunAtLoad</key>
