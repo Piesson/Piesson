@@ -12,7 +12,7 @@
     "startDate": "2026-11-30",
     "endDate": "2026-12-06",
     "metrics": {
-      "pullRequests": 0,
+      "pullRequests": 25,
       "socialContent": {
         "total": 0
       },
@@ -28,7 +28,7 @@
         "total": 1048015386,
         "updatedAt": "2026-12-01T16:39:07+09:00"
       },
-      "commits": 0
+      "commits": 40
     }
   },
   "weeklyHistory": [
