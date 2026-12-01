@@ -168,6 +168,14 @@ class DailyMetricSyncTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "conflicting reviews"):
             collect_notes(self.daily)
 
+    def test_blank_lines_inside_the_block_are_allowed(self):
+        path = self.daily / "spaced.md"
+        spaced = note("2026-09-21", social=2, workouts=1).replace(
+            "# 어제의 점검\n", "# 어제의 점검\n\n"
+        ).replace("-->\n", "-->\n\n").replace("- 커피챗:", "\n- 커피챗:")
+        path.write_text(spaced, encoding="utf-8")
+        self.assertEqual(parse_note(path)[0].values(), (2, 0, 0, 1, 0))
+
     def test_malformed_review_block_fails_closed(self):
         path = self.daily / "bad.md"
         path.write_text(
