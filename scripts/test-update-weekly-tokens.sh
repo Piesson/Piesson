@@ -290,4 +290,26 @@ check 1 "$(git -C "$T/up.git" log --format=%s main | grep -cx profile-cards)" "u
 grep -q "Piesson advanced during the deploy" "$T/run.err.log"; check 0 $? "retry is logged"
 rm -f "$HOOK"
 
+echo "── W12: index without stat data after the last cron check → subtree pull still runs (8 runs since 2026-10-14)"
+# git subtree checks a clean tree with diff-index, which trusts index stat data.
+# When the cron check writes the index in the same second as the merged files,
+# git zeroes their stat data ("racily clean") and diff-index reports them as
+# modified. This test-only git shim drops readme.md's stat data after each cron
+# status check, which is the state the 00:05 runs failed on.
+setup
+check 0 "$(run_wrapper)" "first run"
+REAL_GIT=$(command -v git)
+cat > "$SHIM/git" <<EOF
+#!/bin/sh
+"$REAL_GIT" "\$@"; rc=\$?
+case " \$* " in *" status --porcelain --untracked-files=all "*)
+  "$REAL_GIT" -C "$T/cron" update-index --cacheinfo "100644,\$("$REAL_GIT" -C "$T/cron" rev-parse :readme.md),readme.md" ;;
+esac
+exit \$rc
+EOF
+chmod +x "$SHIM/git"
+check 0 "$(run_wrapper)" "index without stat data does not stop the subtree pull"
+grep -q "Cannot add" "$T/run.err.log"; check 1 $? "no 'Cannot add' failure"
+rm -f "$SHIM/git"
+
 echo; echo "RESULT: $PASS passed, $FAIL failed"; [ $FAIL -eq 0 ]
