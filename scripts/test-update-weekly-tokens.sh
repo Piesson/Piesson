@@ -257,4 +257,37 @@ check 1 "$(run_wrapper)" 'malformed review remains a visible failure'
 check 12345 "$(upstream_claude)" 'token data still delivered after metric parse failure'
 check 0 "$(upstream_metric \"'userSessions'\")" 'malformed metric data was not written'
 
+echo "── W11: Piesson Actions commit during the deploy → sync again, then deliver (2026-11 incident)"
+# Piesson's profile-card job commits at about 00:10 KST, inside the minutes-long
+# subtree split. Upstream first regenerates data.json, so the deploy pull
+# conflicts like production; a one-shot pre-push hook then adds an upstream
+# commit between that pull and the push.
+setup
+check 0 "$(run_wrapper)" "first run"
+rm -rf "$T/regen" && git clone -q "$T/up.git" "$T/regen"
+(cd "$T/regen" && python3 -c "
+import json
+d = json.load(open('dashboard/data.json')); d['lastUpdated'] = '2026-01-02'
+json.dump(d, open('dashboard/data.json', 'w'), indent=2)
+" && git -c user.email=u@u.u -c user.name=U commit -qam regen && git push -q origin main)
+HOOK="$(git -C "$T/vault" rev-parse --path-format=absolute --git-common-dir)/hooks/pre-push"
+cat > "$HOOK" <<EOF
+#!/bin/sh
+case "\$2" in *up.git) ;; *) exit 0 ;; esac
+[ -f "$T/raced" ] && exit 0
+touch "$T/raced"
+unset \$(git rev-parse --local-env-vars)
+rm -rf "$T/racer" && git clone -q "$T/up.git" "$T/racer" \\
+  && git -C "$T/racer" -c user.email=a@a.a -c user.name=A commit -q --allow-empty -m profile-cards \\
+  && git -C "$T/racer" push -q origin main
+EOF
+chmod +x "$HOOK"
+check 0 "$(run_wrapper)" "rejected push after an upstream commit is retried"
+# The retry may push the data commit or only the subtree merge (same data), but
+# never leave the racing commit on top.
+[ "$(git -C "$T/up.git" log -1 --format=%s main)" != profile-cards ]; check 0 $? "delivery lands on top of the racing commit"
+check 1 "$(git -C "$T/up.git" log --format=%s main | grep -cx profile-cards)" "upstream commit kept"
+grep -q "Piesson advanced during the deploy" "$T/run.err.log"; check 0 $? "retry is logged"
+rm -f "$HOOK"
+
 echo; echo "RESULT: $PASS passed, $FAIL failed"; [ $FAIL -eq 0 ]
