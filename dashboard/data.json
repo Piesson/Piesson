@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-10-10",
+  "lastUpdated": "2026-12-01",
   "goals": {
     "weeklyCommits": 140,
     "weeklyUserTalks": 7,
@@ -23,10 +23,10 @@
         "total": 0
       },
       "tokens": {
-        "claude": 0,
-        "codex": 0,
-        "total": 0,
-        "updatedAt": "2026-12-01T00:05:24+09:00"
+        "claude": 1046289778,
+        "codex": 1725608,
+        "total": 1048015386,
+        "updatedAt": "2026-12-01T16:39:07+09:00"
       },
       "commits": 0
     }
@@ -112,13 +112,13 @@
         "commits": 44,
         "pullRequests": 32,
         "socialContent": {
-          "total": 0
+          "total": 8
         },
-        "userSessions": 0,
+        "userSessions": 4,
         "ctoMeetings": 0,
         "blogPosts": 0,
         "workouts": {
-          "total": 0
+          "total": 4
         },
         "tokens": {
           "claude": 7107392,
@@ -126,7 +126,8 @@
           "total": 7107392,
           "updatedAt": "2026-11-09T00:05:23+09:00"
         }
-      }
+      },
+      "manualMetricsSource": "daily-notes"
     },
     {
       "week": "2026-W44",
@@ -136,13 +137,13 @@
         "commits": 156,
         "pullRequests": 113,
         "socialContent": {
-          "total": 0
+          "total": 18
         },
-        "userSessions": 0,
+        "userSessions": 8,
         "ctoMeetings": 0,
         "blogPosts": 0,
         "workouts": {
-          "total": 0
+          "total": 7
         },
         "tokens": {
           "claude": 5071086,
@@ -150,7 +151,8 @@
           "total": 5071086,
           "updatedAt": "2026-11-02T00:05:28+09:00"
         }
-      }
+      },
+      "manualMetricsSource": "daily-notes"
     },
     {
       "week": "2026-W43",
@@ -160,13 +162,13 @@
         "commits": 261,
         "pullRequests": 146,
         "socialContent": {
-          "total": 0
+          "total": 35
         },
-        "userSessions": 0,
+        "userSessions": 7,
         "ctoMeetings": 0,
         "blogPosts": 0,
         "workouts": {
-          "total": 0
+          "total": 7
         },
         "tokens": {
           "claude": 1552553702,
@@ -174,7 +176,8 @@
           "total": 1571171682,
           "updatedAt": "2026-10-26T17:38:48+09:00"
         }
-      }
+      },
+      "manualMetricsSource": "daily-notes"
     },
     {
       "week": "2026-W42",
@@ -184,13 +187,13 @@
         "commits": 195,
         "pullRequests": 122,
         "socialContent": {
-          "total": 0
+          "total": 13
         },
-        "userSessions": 0,
-        "ctoMeetings": 0,
-        "blogPosts": 0,
+        "userSessions": 7,
+        "ctoMeetings": 4,
+        "blogPosts": 1,
         "workouts": {
-          "total": 0
+          "total": 3
         },
         "tokens": {
           "claude": 5243781373,
@@ -198,7 +201,8 @@
           "total": 5329727645,
           "updatedAt": "2026-10-26T17:39:10+09:00"
         }
-      }
+      },
+      "manualMetricsSource": "daily-notes"
     },
     {
       "week": "2026-W41",
@@ -208,10 +212,10 @@
         "commits": 228,
         "pullRequests": 123,
         "socialContent": {
-          "total": 24
+          "total": 30
         },
-        "userSessions": 4,
-        "ctoMeetings": 2,
+        "userSessions": 7,
+        "ctoMeetings": 5,
         "blogPosts": 0,
         "workouts": {
           "total": 2
