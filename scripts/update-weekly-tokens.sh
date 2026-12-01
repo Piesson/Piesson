@@ -176,6 +176,14 @@ while :; do
     # with our in-flight copy. Step 3 rewrites tokens anyway, so on a data.json
     # conflict we take upstream's version. Any *other* conflict is unexpected
     # and we bail rather than silently paper over something important.
+    #
+    # git subtree refuses to run when diff-index sees changes, and diff-index
+    # trusts index stat data. A cron check that rewrote the index in the same
+    # second as the merged files leaves them "racily clean" with zeroed stat
+    # data, so a clean tree looked modified ("Cannot add", 8 runs since
+    # 2026-10-14). Let the clock pass those files, then refresh the index.
+    sleep 1
+    git update-index -q --refresh >/dev/null || true
     set +e
     git subtree pull --prefix=apps/piesson piesson-upstream main --squash \
         -m "merge: sync apps/piesson from upstream"
