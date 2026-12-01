@@ -15,6 +15,8 @@ Error contract:
 """
 
 import json
+import os
+import shlex
 import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
@@ -27,6 +29,16 @@ NETWORK_SIGNALS = (
     'network', 'fetch', 'enotfound', 'etimedout', 'eai_again',
     'econnrefused', 'econnreset',
 )
+# Since 2026-10 the agents run on M5, but this job runs on Brother, whose own
+# logs are empty, so every week counted 0. PIESSON_TOKEN_SSH_HOSTS (comma list,
+# e.g. "m5") adds each host's ccusage totals over SSH. Leave it unset on the Mac
+# that is itself listed, or its tokens count twice.
+SSH_HOSTS = tuple(
+    h.strip() for h in os.environ.get('PIESSON_TOKEN_SSH_HOSTS', '').split(',')
+    if h.strip()
+)
+REMOTE_PATH = ('/opt/homebrew/bin:$HOME/.nvm/versions/node/v22.18.0/bin:'
+               '/usr/local/bin:/usr/bin:/bin')
 
 
 def log(msg):
@@ -87,10 +99,28 @@ def fetch_source(label, online_cmd, offline_cmd):
     return total, True
 
 
+def over_ssh(host, cmd):
+    return ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=15', host,
+            f'PATH={REMOTE_PATH} ' + shlex.join(cmd)]
+
+
+def fetch_all_hosts(label, online_cmd, offline_cmd):
+    """This Mac plus every SSH host. One failed host fails the source, so the
+    caller keeps the previous value instead of writing a partial sum."""
+    total, ok = fetch_source(label, online_cmd, offline_cmd)
+    for host in SSH_HOSTS:
+        host_total, host_ok = fetch_source(
+            f'{label}@{host}', over_ssh(host, online_cmd), over_ssh(host, offline_cmd)
+        )
+        total += host_total
+        ok = ok and host_ok
+    return total, ok
+
+
 def fetch_claude(start_iso, end_iso):
     start = start_iso.replace('-', '')
     end = end_iso.replace('-', '')
-    return fetch_source(
+    return fetch_all_hosts(
         'claude',
         online_cmd=[
             'ccusage', 'daily', '--json',
@@ -117,7 +147,7 @@ def fetch_codex(start_iso, end_iso):
         '--since', start, '--until', end,
         '--timezone', 'Asia/Seoul',
     ]
-    return fetch_source(
+    return fetch_all_hosts(
         'codex',
         online_cmd=base + date_args,
         offline_cmd=base + ['--offline'] + date_args,
