@@ -61,5 +61,70 @@ class TestSshHosts(unittest.TestCase):
         self.assertEqual((tokens["claude"], tokens["codex"]), (900, 60))
 
 
+class TestHostBackfill(unittest.TestCase):
+    """Recent weeks last written before HOSTS_COUNTED_SINCE are re-queried once."""
+    BEFORE = "2026-12-01T00:05:34+09:00"  # the last Brother-only write
+    AFTER = "2026-12-01T16:39:07+09:00"   # the first write that added M5
+
+    def entry(self, days_ago, updated, claude=0):
+        from datetime import datetime, timedelta
+        end = (datetime.now(gwt.KST) - timedelta(days=days_ago)).date()
+        return {"week": "W", "startDate": (end - timedelta(days=6)).isoformat(), "endDate": end.isoformat(),
+                "metrics": {"tokens": {"claude": claude, "codex": 0, "total": claude, "updatedAt": updated}}}
+
+    def backfill(self, data, local_claude=0, m5_claude=0, m5_codex=(daily(0), "", 0)):
+        answers = {("local", "claude"): (daily(local_claude), "", 0), ("local", "codex"): (daily(0), "", 0),
+                   ("m5", "claude"): (daily(m5_claude), "", 0), ("m5", "codex"): m5_codex}
+
+        def fake_run(cmd):
+            host = cmd[5] if cmd[0] == "ssh" else "local"
+            return answers[(host, "codex" if "codex" in " ".join(cmd) else "claude")]
+
+        with patch.object(gwt, "SSH_HOSTS", ("m5",)), patch.object(gwt, "run_cli", side_effect=fake_run):
+            return gwt.backfill_weekly_history(data)
+
+    def test_only_recent_weeks_written_before_the_cutoff_are_requeried(self):
+        with patch.object(gwt, "SSH_HOSTS", ("m5",)):
+            self.assertTrue(gwt.needs_host_requery(self.entry(3, self.BEFORE)))
+            self.assertFalse(gwt.needs_host_requery(self.entry(3, self.AFTER)))
+            self.assertFalse(gwt.needs_host_requery(self.entry(60, self.BEFORE)))
+        with patch.object(gwt, "SSH_HOSTS", ()):
+            self.assertFalse(gwt.needs_host_requery(self.entry(3, self.BEFORE)))
+
+    def test_requery_happens_once(self):
+        data = {"weeklyHistory": [self.entry(3, self.BEFORE)]}
+        self.assertEqual(self.backfill(data, m5_claude=779), 1)
+        self.assertEqual(data["weeklyHistory"][0]["metrics"]["tokens"]["claude"], 779)
+        self.assertEqual(self.backfill(data, m5_claude=779), 0)
+
+    def test_pruned_local_logs_keep_the_recorded_part(self):
+        data = {"weeklyHistory": [self.entry(3, self.BEFORE, claude=1000)]}
+        self.backfill(data, local_claude=600, m5_claude=500)
+        self.assertEqual(data["weeklyHistory"][0]["metrics"]["tokens"]["claude"], 1500)
+
+    def test_empty_requery_keeps_the_week_for_a_retry(self):
+        data = {"weeklyHistory": [self.entry(3, self.BEFORE, claude=1000)]}
+        self.assertEqual(self.backfill(data), 0)
+        self.assertEqual(data["weeklyHistory"][0]["metrics"]["tokens"]["updatedAt"], self.BEFORE)
+        with patch.object(gwt, "SSH_HOSTS", ("m5",)):
+            self.assertTrue(gwt.needs_host_requery(data["weeklyHistory"][0]))
+
+    def test_week_already_counting_the_host_is_not_added_again(self):
+        from datetime import datetime
+        # Written now: after the cutoff and after the week closed, on any run date.
+        now = datetime.now(gwt.KST).isoformat(timespec="seconds")
+        data = {"weeklyHistory": [self.entry(3, now, claude=779)]}
+        self.assertEqual(self.backfill(data, m5_claude=779), 0)
+        self.assertEqual(data["weeklyHistory"][0]["metrics"]["tokens"]["claude"], 779)
+
+    def test_one_failed_source_retries_the_whole_week(self):
+        data = {"weeklyHistory": [self.entry(3, self.BEFORE)]}
+        failed = ("", "ssh: connect to host m5: Operation timed out", 255)
+        self.assertEqual(self.backfill(data, m5_claude=779, m5_codex=failed), 0)
+        tokens = data["weeklyHistory"][0]["metrics"]["tokens"]
+        self.assertEqual((tokens["claude"], tokens["updatedAt"]), (0, self.BEFORE))
+        self.assertEqual(self.backfill(data, m5_claude=779), 1)
+        self.assertEqual(data["weeklyHistory"][0]["metrics"]["tokens"]["claude"], 779)
+
 if __name__ == "__main__":
     unittest.main()
