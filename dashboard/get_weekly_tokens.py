@@ -37,6 +37,13 @@ SSH_HOSTS = tuple(
     h.strip() for h in os.environ.get('PIESSON_TOKEN_SSH_HOSTS', '').split(',')
     if h.strip()
 )
+# Upstream blocks written before this moment counted only Brother: the first
+# write that added M5 was 2026-12-01T16:39:07+09:00. A week that ended in the
+# last HOST_REQUERY_DAYS and was last written before it is re-queried once.
+# Older weeks are skipped: logs are pruned after ~30 days. A host added later
+# needs a new cutoff here.
+HOSTS_COUNTED_SINCE = datetime(2026, 12, 1, 16, 39, tzinfo=KST)
+HOST_REQUERY_DAYS = 45
 REMOTE_PATH = ('/opt/homebrew/bin:$HOME/.nvm/versions/node/v22.18.0/bin:'
                '/usr/local/bin:/usr/bin:/bin')
 
@@ -104,24 +111,31 @@ def over_ssh(host, cmd):
             f'PATH={REMOTE_PATH} ' + shlex.join(cmd)]
 
 
-def fetch_all_hosts(label, online_cmd, offline_cmd):
-    """This Mac plus every SSH host. One failed host fails the source, so the
-    caller keeps the previous value instead of writing a partial sum."""
-    total, ok = fetch_source(label, online_cmd, offline_cmd)
+def fetch_split(label, online_cmd, offline_cmd):
+    """Return (this Mac's total, all SSH hosts' total, ok). One failed host
+    fails the source, so the caller keeps the previous value instead of
+    writing a partial sum."""
+    local, ok = fetch_source(label, online_cmd, offline_cmd)
+    hosts = 0
     for host in SSH_HOSTS:
         host_total, host_ok = fetch_source(
             f'{label}@{host}', over_ssh(host, online_cmd), over_ssh(host, offline_cmd)
         )
-        total += host_total
+        hosts += host_total
         ok = ok and host_ok
-    return total, ok
+    return local, hosts, ok
 
 
-def fetch_claude(start_iso, end_iso):
+def fetch_all_hosts(label, online_cmd, offline_cmd):
+    local, hosts, ok = fetch_split(label, online_cmd, offline_cmd)
+    return local + hosts, ok
+
+
+def claude_cmds(start_iso, end_iso):
     start = start_iso.replace('-', '')
     end = end_iso.replace('-', '')
-    return fetch_all_hosts(
-        'claude',
+    return dict(
+        label='claude',
         online_cmd=[
             'ccusage', 'daily', '--json',
             '--since', start, '--until', end,
@@ -135,7 +149,11 @@ def fetch_claude(start_iso, end_iso):
     )
 
 
-def fetch_codex(start_iso, end_iso):
+def fetch_claude(start_iso, end_iso):
+    return fetch_all_hosts(**claude_cmds(start_iso, end_iso))
+
+
+def codex_cmds(start_iso, end_iso):
     # @ccusage/codex was retired upstream — the standalone CLI now exits 1
     # with "use npx ccusage instead", which silently zeroed codex counts
     # from 2026-06 onward. Codex usage ships as a subcommand of the main
@@ -147,11 +165,15 @@ def fetch_codex(start_iso, end_iso):
         '--since', start, '--until', end,
         '--timezone', 'Asia/Seoul',
     ]
-    return fetch_all_hosts(
-        'codex',
+    return dict(
+        label='codex',
         online_cmd=base + date_args,
         offline_cmd=base + ['--offline'] + date_args,
     )
+
+
+def fetch_codex(start_iso, end_iso):
+    return fetch_all_hosts(**codex_cmds(start_iso, end_iso))
 
 
 def fmt_b(n):
@@ -191,14 +213,32 @@ def _normalize_date(s):
     return d.isoformat() if d else None
 
 
+def needs_host_requery(entry):
+    """True for a recent week last written before HOSTS_COUNTED_SINCE while
+    SSH hosts are configured: its value counted only this Mac."""
+    end_date = parse_date_str(entry.get('endDate', ''))
+    if not SSH_HOSTS or end_date is None:
+        return False
+    if end_date < datetime.now(KST).date() - timedelta(days=HOST_REQUERY_DAYS):
+        return False
+    tokens = (entry.get('metrics') or {}).get('tokens') or {}
+    try:
+        return datetime.fromisoformat(tokens.get('updatedAt') or '') < HOSTS_COUNTED_SINCE
+    except (ValueError, TypeError):
+        return True
+
+
 def is_history_entry_stale(entry):
     """A weeklyHistory entry is stale when its tokens.updatedAt is before
     the natural close boundary = Monday 00:00 KST after the week's endDate.
     Missing or unparseable updatedAt → stale (likely first run against an
-    old entry). Unparseable endDate → False (can't compute boundary, skip)."""
+    old entry). Unparseable endDate → False (can't compute boundary, skip).
+    A week that needs_host_requery() is also stale."""
     end_date = parse_date_str(entry.get('endDate', ''))
     if end_date is None:
         return False
+    if needs_host_requery(entry):
+        return True
     close_boundary = datetime.combine(
         end_date + timedelta(days=1),
         datetime.min.time(),
@@ -238,16 +278,36 @@ def backfill_weekly_history(data):
         week_label = entry.get('week') or f"{start_iso}..{end_iso}"
         log(f"[backfill] {week_label} ({start_iso}..{end_iso})")
 
-        claude_total, claude_ok = fetch_claude(start_iso, end_iso)
-        codex_total, codex_ok = fetch_codex(start_iso, end_iso)
+        existing = (entry.get('metrics') or {}).get('tokens') or {}
+        existing_claude = int(existing.get('claude') or 0)
+        existing_codex = int(existing.get('codex') or 0)
+        if needs_host_requery(entry):
+            # The recorded value counted only this Mac. Keep the higher of it
+            # and this Mac's re-query, then add the hosts, so pruned local logs
+            # cannot hide the recorded part.
+            c_local, c_hosts, claude_ok = fetch_split(**claude_cmds(start_iso, end_iso))
+            x_local, x_hosts, codex_ok = fetch_split(**codex_cmds(start_iso, end_iso))
+            if not (claude_ok and codex_ok):
+                # A partial write would move updatedAt past the cutoff and hide
+                # the failed source's hosts. Keep the week as is and retry it.
+                log(f"[backfill] {week_label} a source failed while adding SSH "
+                    f"hosts — retrying next run")
+                continue
+            if (c_local + c_hosts + x_local + x_hosts == 0
+                    and (existing_claude > 0 or existing_codex > 0)):
+                log(f"[backfill] {week_label} re-query returned 0/0 but existing "
+                    f"non-zero — retrying next run")
+                continue
+            claude_total = max(c_local, existing_claude) + c_hosts
+            codex_total = max(x_local, existing_codex) + x_hosts
+        else:
+            claude_total, claude_ok = fetch_claude(start_iso, end_iso)
+            codex_total, codex_ok = fetch_codex(start_iso, end_iso)
 
         if not claude_ok and not codex_ok:
             log(f"[backfill] {week_label} both sources failed — preserving")
             continue
 
-        existing = (entry.get('metrics') or {}).get('tokens') or {}
-        existing_claude = int(existing.get('claude') or 0)
-        existing_codex = int(existing.get('codex') or 0)
         new_claude = claude_total if claude_ok else existing_claude
         new_codex = codex_total if codex_ok else existing_codex
 
