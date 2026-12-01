@@ -43,11 +43,14 @@ FIELDS = (
     ("blog", "글"),
 )
 
+# Obsidian formatting can add blank lines inside the block (10/16 and 10/20
+# notes stopped the nightly sync for weeks), so blank lines between its lines are allowed.
+_LINE_END = r"[ \t]*\n(?:[ \t]*\n)*"
 _BLOCK_RE = re.compile(
-    r"^# 어제의 점검[ \t]*\n"
-    r"<!-- piesson-review-date: (?P<date>\d{4}-\d{2}-\d{2}) -->[ \t]*\n"
+    r"^# 어제의 점검" + _LINE_END
+    + r"<!-- piesson-review-date: (?P<date>\d{4}-\d{2}-\d{2}) -->" + _LINE_END
     + "".join(
-        rf"- {re.escape(label)}:[ \t]*(?P<{key}>\d*)[ \t]*\n"
+        rf"- {re.escape(label)}:[ \t]*(?P<{key}>\d*)" + _LINE_END
         for key, label in FIELDS[:-1]
     )
     + rf"- {re.escape(FIELDS[-1][1])}:[ \t]*(?P<{FIELDS[-1][0]}>\d*)[ \t]*(?:\n|$)",
