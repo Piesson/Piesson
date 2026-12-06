@@ -9,10 +9,10 @@
     "weeklyBlog": 1
   },
   "currentWeek": {
-    "startDate": "2026-11-30",
-    "endDate": "2026-12-06",
+    "startDate": "2026-12-07",
+    "endDate": "2026-12-13",
     "metrics": {
-      "pullRequests": 59,
+      "pullRequests": 0,
       "socialContent": {
         "total": 0
       },
@@ -23,15 +23,39 @@
         "total": 0
       },
       "tokens": {
-        "claude": 7002003445,
-        "codex": 4415238,
-        "total": 7006418683,
-        "updatedAt": "2026-12-07T00:06:14+09:00"
+        "claude": 0,
+        "codex": 0,
+        "total": 0,
+        "updatedAt": null
       },
       "commits": 2
     }
   },
   "weeklyHistory": [
+    {
+      "week": "2026-W49",
+      "startDate": "2026-11-30",
+      "endDate": "2026-12-06",
+      "metrics": {
+        "commits": 87,
+        "pullRequests": 59,
+        "socialContent": {
+          "total": 0
+        },
+        "userSessions": 0,
+        "ctoMeetings": 0,
+        "blogPosts": 0,
+        "workouts": {
+          "total": 0
+        },
+        "tokens": {
+          "claude": 7002003445,
+          "codex": 4415238,
+          "total": 7006418683,
+          "updatedAt": "2026-12-07T00:06:14+09:00"
+        }
+      }
+    },
     {
       "week": "2026-W48",
       "startDate": "2026-11-23",
@@ -304,33 +328,6 @@
           "total": 2290512094,
           "updatedAt": "2026-09-29T00:05:50+09:00"
         }
-      }
-    },
-    {
-      "week": "2026-W37",
-      "startDate": "2026-09-07",
-      "endDate": "2026-09-13",
-      "metrics": {
-        "commits": 74,
-        "socialContent": {
-          "instagram": 0,
-          "tiktok": 10,
-          "hellotalk": 0
-        },
-        "userSessions": 0,
-        "ctoMeetings": 0,
-        "blogPosts": 0,
-        "workouts": {
-          "running": 0,
-          "gym": 0
-        },
-        "tokens": {
-          "claude": 305046801,
-          "codex": 684692378,
-          "total": 989739179,
-          "updatedAt": "2026-09-14T18:38:03+09:00"
-        },
-        "pullRequests": 16
       }
     }
   ]
