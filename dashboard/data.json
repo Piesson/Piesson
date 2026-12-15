@@ -23,10 +23,10 @@
         "total": 0
       },
       "tokens": {
-        "claude": 13767507,
+        "claude": 45874922,
         "codex": 0,
-        "total": 13767507,
-        "updatedAt": "2026-12-15T00:17:05+09:00"
+        "total": 45874922,
+        "updatedAt": "2026-12-16T00:05:39+09:00"
       },
       "commits": 3
     }
