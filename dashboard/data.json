@@ -9,10 +9,10 @@
     "weeklyBlog": 1
   },
   "currentWeek": {
-    "startDate": "2026-12-14",
-    "endDate": "2026-12-20",
+    "startDate": "2026-12-21",
+    "endDate": "2026-12-27",
     "metrics": {
-      "pullRequests": 6,
+      "pullRequests": 0,
       "socialContent": {
         "total": 0
       },
@@ -23,15 +23,39 @@
         "total": 0
       },
       "tokens": {
-        "claude": 45950892,
+        "claude": 0,
         "codex": 0,
-        "total": 45950892,
-        "updatedAt": "2026-12-17T00:16:47+09:00"
+        "total": 0,
+        "updatedAt": null
       },
-      "commits": 15
+      "commits": 0
     }
   },
   "weeklyHistory": [
+    {
+      "week": "2026-W51",
+      "startDate": "2026-12-14",
+      "endDate": "2026-12-20",
+      "metrics": {
+        "commits": 36,
+        "pullRequests": 25,
+        "socialContent": {
+          "total": 0
+        },
+        "userSessions": 0,
+        "ctoMeetings": 0,
+        "blogPosts": 0,
+        "workouts": {
+          "total": 0
+        },
+        "tokens": {
+          "claude": 45950892,
+          "codex": 0,
+          "total": 45950892,
+          "updatedAt": "2026-12-17T00:16:47+09:00"
+        }
+      }
+    },
     {
       "week": "2026-W50",
       "startDate": "2026-12-07",
@@ -298,31 +322,6 @@
           "codex": 73589526,
           "total": 106515430,
           "updatedAt": "2026-10-05T00:05:21+09:00"
-        }
-      },
-      "manualMetricsSource": "daily-notes"
-    },
-    {
-      "week": "2026-W39",
-      "startDate": "2026-09-21",
-      "endDate": "2026-09-27",
-      "metrics": {
-        "commits": 133,
-        "pullRequests": 97,
-        "socialContent": {
-          "total": 25
-        },
-        "userSessions": 7,
-        "ctoMeetings": 12,
-        "blogPosts": 0,
-        "workouts": {
-          "total": 5
-        },
-        "tokens": {
-          "claude": 11677336,
-          "codex": 3668019,
-          "total": 15345355,
-          "updatedAt": "2026-09-29T00:05:37+09:00"
         }
       },
       "manualMetricsSource": "daily-notes"
