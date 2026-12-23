@@ -45,8 +45,7 @@ def get_commits_for_range(start_date: str, end_date: str) -> Optional[int]:
 
     Dates are 'YYYY-MM-DD'. Same None-on-failure contract as
     get_weekly_commits(). Used by check_weekly_reset.py to confirm the
-    closing week at snapshot time, and by backfill_commits.py to repair
-    weeklyHistory entries that were snapshotted as 0.
+    closing week at snapshot time.
     """
     try:
         start_kst = datetime.strptime(start_date, "%Y-%m-%d").replace(tzinfo=KST)
