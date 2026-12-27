@@ -10,29 +10,29 @@
   <img src="https://raw.githubusercontent.com/Piesson/Piesson/main/profile-summary-card-output/default/0-profile-details.svg?v=a813009a12ec" alt="The Record — commits, pull requests, and issues year by year">
 </p>
 
-<div align="right"><sub>updated at 12/21/26</sub></div>
+<div align="right"><sub>updated at 12/28/26</sub></div>
 
 # Grinding enough?
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Piesson/Piesson/main/dashboard/weekly_dashboard.svg?v=6b3c365c4d1a" alt="Weekly Galley — pull requests merged, hand-filed measures, twelve weeks">
+  <img src="https://raw.githubusercontent.com/Piesson/Piesson/main/dashboard/weekly_dashboard.svg?v=8c14f198923f" alt="Weekly Galley — pull requests merged, hand-filed measures, twelve weeks">
 </p>
 
-<div align="right"><sub>updated at 12/21/26</sub></div>
+<div align="right"><sub>updated at 12/28/26</sub></div>
 
 # Consistent enough?
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Piesson/Piesson/main/dashboard/progress_sparklines.svg?v=b2cf41234887" alt="Running Totals — cumulative pull requests and social posts over twelve weeks">
+  <img src="https://raw.githubusercontent.com/Piesson/Piesson/main/dashboard/progress_sparklines.svg?v=6877cf40765b" alt="Running Totals — cumulative pull requests and social posts over twelve weeks">
 </p>
 
-<div align="right"><sub>updated at 12/21/26</sub></div>
+<div align="right"><sub>updated at 12/28/26</sub></div>
 
 # Weekly History
 
 | Week | Period | 🚀 PRs | 📱 Social | 💬 Talks | ☕ Coffee | 🏃 Workouts | 📝 Posts |
 |------|--------|--------|----------|---------|---------|------------|----------|
-| [**Week 52 (live)**](https://raw.githubusercontent.com/Piesson/Piesson/main/dashboard/weekly_dashboard.svg?v=6b3c365c4d1a) | 2026-12-21 - 2026-12-27 | 0 | — | — | — | — | — |
+| [**Week 52 (live)**](https://raw.githubusercontent.com/Piesson/Piesson/main/dashboard/weekly_dashboard.svg) | 2026-12-21 - 2026-12-27 | 76 | — | — | — | — | — |
 | [**Week 51**](https://raw.githubusercontent.com/Piesson/Piesson/main/dashboard/history/weekly_history_2026-W51.svg) | 2026-12-14 - 2026-12-20 | 25 | — | — | — | — | — |
 | [**Week 50**](https://raw.githubusercontent.com/Piesson/Piesson/main/dashboard/history/weekly_history_2026-W50.svg) | 2026-12-07 - 2026-12-13 | 0 | — | — | — | — | — |
 | [**Week 49**](https://raw.githubusercontent.com/Piesson/Piesson/main/dashboard/history/weekly_history_2026-W49.svg) | 2026-11-30 - 2026-12-06 | 59 | — | — | — | — | — |
@@ -45,7 +45,7 @@
 | [**Week 42**](https://raw.githubusercontent.com/Piesson/Piesson/main/dashboard/history/weekly_history_2026-W42.svg) | 2026-10-12 - 2026-10-18 | 122 | 13 | 7 | 4 | 3 | 1 |
 | [**Week 41**](https://raw.githubusercontent.com/Piesson/Piesson/main/dashboard/history/weekly_history_2026-W41.svg) | 2026-10-05 - 2026-10-11 | 123 | 30 | 7 | 5 | 2 | 0 |
 
-<div align="right"><sub>updated at 12/21/26</sub></div>
+<div align="right"><sub>updated at 12/28/26</sub></div>
 
 # Tech Stack
 
