@@ -32,7 +32,7 @@
 
 | Week | Period | 🚀 PRs | 📱 Social | 💬 Talks | ☕ Coffee | 🏃 Workouts | 📝 Posts |
 |------|--------|--------|----------|---------|---------|------------|----------|
-| [**Week 53 (live)**](https://raw.githubusercontent.com/Piesson/Piesson/main/dashboard/weekly_dashboard.svg) | 2026-12-28 - 2027-01-03 | 10 | — | — | — | — | — |
+| [**Week 53 (live)**](https://raw.githubusercontent.com/Piesson/Piesson/main/dashboard/weekly_dashboard.svg?v=f031127f5e8a) | 2026-12-28 - 2027-01-03 | 10 | — | — | — | — | — |
 | [**Week 52**](https://raw.githubusercontent.com/Piesson/Piesson/main/dashboard/history/weekly_history_2026-W52.svg) | 2026-12-21 - 2026-12-27 | 76 | — | — | — | — | — |
 | [**Week 51**](https://raw.githubusercontent.com/Piesson/Piesson/main/dashboard/history/weekly_history_2026-W51.svg) | 2026-12-14 - 2026-12-20 | 25 | — | — | — | — | — |
 | [**Week 50**](https://raw.githubusercontent.com/Piesson/Piesson/main/dashboard/history/weekly_history_2026-W50.svg) | 2026-12-07 - 2026-12-13 | 0 | — | — | — | — | — |
