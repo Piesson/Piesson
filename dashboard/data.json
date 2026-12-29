@@ -9,8 +9,8 @@
     "weeklyBlog": 1
   },
   "currentWeek": {
-    "startDate": "2026-12-21",
-    "endDate": "2026-12-27",
+    "startDate": "2026-12-28",
+    "endDate": "2027-01-03",
     "metrics": {
       "pullRequests": 0,
       "socialContent": {
@@ -28,10 +28,34 @@
         "total": 14178982,
         "updatedAt": "2026-12-28T00:06:07+09:00"
       },
-      "commits": 0
+      "commits": 26
     }
   },
   "weeklyHistory": [
+    {
+      "week": "2026-W52",
+      "startDate": "2026-12-21",
+      "endDate": "2026-12-27",
+      "metrics": {
+        "commits": 265,
+        "pullRequests": 76,
+        "socialContent": {
+          "total": 0
+        },
+        "userSessions": 0,
+        "ctoMeetings": 0,
+        "blogPosts": 0,
+        "workouts": {
+          "total": 0
+        },
+        "tokens": {
+          "claude": 0,
+          "codex": 14178982,
+          "total": 14178982,
+          "updatedAt": "2026-12-28T00:06:07+09:00"
+        }
+      }
+    },
     {
       "week": "2026-W51",
       "startDate": "2026-12-14",
@@ -297,31 +321,6 @@
           "codex": 64693741,
           "total": 2029304788,
           "updatedAt": "2026-10-12T00:06:47+09:00"
-        }
-      },
-      "manualMetricsSource": "daily-notes"
-    },
-    {
-      "week": "2026-W40",
-      "startDate": "2026-09-28",
-      "endDate": "2026-10-04",
-      "metrics": {
-        "commits": 134,
-        "pullRequests": 94,
-        "socialContent": {
-          "total": 28
-        },
-        "userSessions": 7,
-        "ctoMeetings": 2,
-        "blogPosts": 0,
-        "workouts": {
-          "total": 7
-        },
-        "tokens": {
-          "claude": 32925904,
-          "codex": 73589526,
-          "total": 106515430,
-          "updatedAt": "2026-10-05T00:05:21+09:00"
         }
       },
       "manualMetricsSource": "daily-notes"
